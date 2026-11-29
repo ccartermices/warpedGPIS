@@ -1,0 +1,656 @@
+{
+  "meta": {
+    "script": "step32_supplementary_experiments.py",
+    "created_by_run": true,
+    "total_runtime_s": 208.14562702178955,
+    "python_numpy": "2.4.1"
+  },
+  "experiment_a": {
+    "setup": {
+      "n_points": 200000,
+      "domain": "uniform in [-1.5,1.5]^2",
+      "rng_seed": 314159,
+      "stroke_radius_rho": 0.5,
+      "stroke1": "polyline (-1,0)->(1,0)",
+      "stroke2_disjoint": "polyline (-1,1.2)->(1,1.2)",
+      "fold_definitions": {
+        "raw/sum": "det J < 0",
+        "regularized": "det J < eps",
+        "composition": "det J < eps1*eps2"
+      },
+      "s_effective_peak_definition": "max det J (peak local normal stretch)"
+    },
+    "rows": [
+      {
+        "name": "unregularized single stroke (s=3)",
+        "n_points": 200000,
+        "min_det": -0.3749999970462665,
+        "median_det": 1.0,
+        "max_det_peak_stretch": 2.999999998390555,
+        "fold_pct_det_negative": 10.2615,
+        "budget_eps": null,
+        "budget_violation_pct": null,
+        "s_requested": "3",
+        "s_effective_peak": 2.999999998390555,
+        "fold_pct_requested_def": 10.2615
+      },
+      {
+        "name": "regularized single stroke (s=3, eps=0.15)",
+        "n_points": 200000,
+        "min_det": 0.15000000000000002,
+        "median_det": 1.0,
+        "max_det_peak_stretch": 2.999999997600648,
+        "fold_pct_det_negative": 0.0,
+        "budget_eps": 0.15,
+        "budget_violation_pct": 0.0,
+        "s_requested": "3",
+        "s_effective_peak": 2.999999997600648,
+        "u_end": 1.3122287028307529,
+        "support_radius": 0.6561143514153764,
+        "fold_pct_requested_def": 0.0
+      },
+      {
+        "name": "disjoint strokes, displacement sum (s=3 + 3)",
+        "n_points": 200000,
+        "min_det": -0.22892125638575944,
+        "median_det": 1.0,
+        "max_det_peak_stretch": 2.999999997600648,
+        "fold_pct_det_negative": 1.261,
+        "budget_eps": null,
+        "budget_violation_pct": null,
+        "s_requested": "3 + 3",
+        "s_effective_peak": 2.999999997600648,
+        "u_end_each": 1.3122287028307529,
+        "support_radius_each": 0.6561143514153764,
+        "center_gap": 1.2,
+        "core_support_gap": 0.19999999999999996,
+        "tail_overlap_band": 0.11222870283075292,
+        "pct_points_both_fields_active": 2.9565,
+        "pct_folded_where_both_active": 100.0,
+        "fold_pct_requested_def": 1.261
+      },
+      {
+        "name": "overlapping collinear strokes, displacement sum (s1=3, s2=2)",
+        "n_points": 200000,
+        "min_det": -0.5374999634067807,
+        "median_det": 1.0,
+        "max_det_peak_stretch": 3.9999999964009723,
+        "fold_pct_det_negative": 14.2095,
+        "budget_eps": null,
+        "budget_violation_pct": null,
+        "s_requested": "s1=3, s2=2",
+        "s_effective_peak": 3.9999999964009723,
+        "eps1": 0.15,
+        "eps2": 0.3,
+        "u_end_1": 1.3122287028307529,
+        "u_end_2": 1.0,
+        "det_min_of_each": [
+          0.15000000000000002,
+          0.31250003659321923
+        ],
+        "fold_pct_requested_def": 14.2095
+      },
+      {
+        "name": "overlapping strokes, composition phi1(phi2(P))",
+        "n_points": 200000,
+        "min_det": 0.04687500548898289,
+        "median_det": 1.0,
+        "max_det_peak_stretch": 5.999999977527404,
+        "fold_pct_det_negative": 0.0,
+        "budget_eps": 0.045,
+        "budget_violation_pct": 0.0,
+        "s_requested": "s1=3 composed with s2=2",
+        "s_effective_peak": 5.999999977527404,
+        "eps1": 0.15,
+        "eps2": 0.3,
+        "eps_budget_product": 0.045,
+        "fold_pct_requested_def": 0.0
+      }
+    ],
+    "expected": {
+      "unregularized single stroke (s=3)": {
+        "min_det": -0.375,
+        "fold_pct": 16.0
+      },
+      "overlapping collinear strokes, displacement sum (s1=3, s2=2)": {
+        "min_det": -0.55,
+        "fold_pct": 17.0
+      },
+      "overlapping strokes, composition phi1(phi2(P))": {
+        "min_det": 0.045,
+        "fold_pct": 0.0
+      },
+      "disjoint strokes, displacement sum (s=3 + 3)": {
+        "min_det": 0.15,
+        "fold_pct": 0.0
+      }
+    },
+    "analytic_checks": [
+      {
+        "name": "unregularized single stroke (s=3)",
+        "expected_min_det": -0.375,
+        "measured_min_det": -0.3749999970462665,
+        "delta_min_det": 2.953733480026699e-09,
+        "min_det_within_0.02": true,
+        "expected_fold_pct": 16.0,
+        "measured_fold_pct_requested_def": 10.2615,
+        "delta_fold_pct": -5.7385,
+        "fold_within_3pp": false
+      },
+      {
+        "name": "disjoint strokes, displacement sum (s=3 + 3)",
+        "expected_min_det": 0.15,
+        "measured_min_det": -0.22892125638575944,
+        "delta_min_det": -0.37892125638575946,
+        "min_det_within_0.02": false,
+        "expected_fold_pct": 0.0,
+        "measured_fold_pct_requested_def": 1.261,
+        "delta_fold_pct": 1.261,
+        "fold_within_3pp": true
+      },
+      {
+        "name": "overlapping collinear strokes, displacement sum (s1=3, s2=2)",
+        "expected_min_det": -0.55,
+        "measured_min_det": -0.5374999634067807,
+        "delta_min_det": 0.0125000365932193,
+        "min_det_within_0.02": true,
+        "expected_fold_pct": 17.0,
+        "measured_fold_pct_requested_def": 14.2095,
+        "delta_fold_pct": -2.7904999999999998,
+        "fold_within_3pp": true
+      },
+      {
+        "name": "overlapping strokes, composition phi1(phi2(P))",
+        "expected_min_det": 0.045,
+        "measured_min_det": 0.04687500548898289,
+        "delta_min_det": 0.0018750054889828949,
+        "min_det_within_0.02": true,
+        "expected_fold_pct": 0.0,
+        "measured_fold_pct_requested_def": 0.0,
+        "delta_fold_pct": 0.0,
+        "fold_within_3pp": true
+      }
+    ],
+    "runtime_s": 0.833545446395874
+  },
+  "experiment_b": {
+    "setup": {
+      "res": 512,
+      "grid": "[-1,1]^2",
+      "n_realizations": 16,
+      "seeds": [
+        2026,
+        15487889,
+        30973752,
+        46459615,
+        61945478,
+        77431341,
+        92917204,
+        108403067,
+        123888930,
+        139374793,
+        154860656,
+        170346519,
+        185832382,
+        201318245,
+        216804108,
+        232289971
+      ],
+      "gt": "theta* = atan2(Y,X) + pi/2 (tangential stripes)",
+      "metric": "d = mean(1 - cos 2(theta_est - theta*)), annulus r in [0.45,0.85]",
+      "theta_est": "structure tensor minor eigenvector (step24 direction_error)",
+      "kernel_sigma": 0.020000000000000004,
+      "kernel_sigma_source": "0.2 * KERNEL_R",
+      "tensor_cell_size": "KERNEL_R * s",
+      "tensor_support_radius": "KERNEL_R * s",
+      "reference_params_source": "reports/step24_parameter_search_stats.json"
+    },
+    "reference_step24": {
+      "ours_artist_default": {
+        "d_mean": 0.15741850359374426,
+        "d_std": 0.014250675816502214,
+        "params": {
+          "span": 6.283185307179586,
+          "rc": 0.65,
+          "s": 4.0,
+          "rho": 0.55
+        }
+      },
+      "ours_optimum": {
+        "d_mean": 0.013561126003114172,
+        "d_std": 0.0007908108568940805,
+        "d_all": [
+          0.013639822332193907,
+          0.014168721435676306,
+          0.01450561607905344,
+          0.014425954179309497,
+          0.013000082242754925,
+          0.013817036877809519,
+          0.013760109337933967,
+          0.013122023435822616,
+          0.014124690054655442,
+          0.01492775608939302,
+          0.013972112666053105,
+          0.01259090475129629,
+          0.012548603671276718,
+          0.012258260269627879,
+          0.013396227552922748,
+          0.012720095074047354
+        ],
+        "d_full_mean": 0.439221096308083,
+        "fold_pct": 0.0,
+        "params": {
+          "span": 5.9222013731607435,
+          "rc": 0.7504392791979593,
+          "s": 9.278300221250314,
+          "rho": 0.8967367966867825
+        },
+        "n_params": "4",
+        "n_params_num": 4
+      },
+      "gabor_global": {
+        "d_mean": 1.0010083359747108,
+        "d_std": 0.011207205590354919,
+        "d_all": [
+          0.9940171625623095,
+          0.9916692132428044,
+          0.985785534611686,
+          1.0016317135020916,
+          0.9904690243439958,
+          0.9975391596821981,
+          0.999429726360456,
+          1.0202824387983123,
+          1.0153897681526498,
+          1.0045437008261153,
+          0.9844536438443912,
+          0.9916254488503181,
+          1.0011051683668322,
+          1.0144379094139429,
+          1.0086617335248265,
+          1.0150920295124444
+        ],
+        "d_full_mean": 1.0030103057837279,
+        "fold_pct": 0.0,
+        "params": {
+          "theta0": 2.1403108230551866,
+          "f": 107.7038218399317
+        },
+        "n_params": "2",
+        "n_params_num": 2
+      },
+      "note": "本脚本用同一组终评种子重算 ours/global Gabor；与 JSON 引用值的微小差异来自浮点求和顺序。"
+    },
+    "rows": [
+      {
+        "name": "ours (artist default)",
+        "kind": "ours",
+        "params": {
+          "span": 6.283185307179586,
+          "rc": 0.65,
+          "s": 4.0,
+          "rho": 0.55
+        },
+        "d_mean": 0.15741849520421014,
+        "d_std": 0.014250675328010696,
+        "d_min": 0.13079573850808263,
+        "d_max": 0.18059026933142755,
+        "d_all": [
+          0.14457262061047094,
+          0.14625110016706305,
+          0.1642176272747331,
+          0.16478564854956404,
+          0.14933131587248796,
+          0.15862963766743032,
+          0.14867734474444955,
+          0.16011863359652168,
+          0.18059026933142755,
+          0.16650168932876935,
+          0.16916061312945388,
+          0.1574045187231887,
+          0.17768025578789812,
+          0.16608951104985875,
+          0.13079573850808263,
+          0.13388939892596255
+        ],
+        "mean_abs_grad_theta_mean": 8.898506621486387,
+        "mean_abs_grad_theta_std": 0.3941743406967448,
+        "runtime_s_16_realizations": 37.33420729637146,
+        "res": 512,
+        "n_realizations": 16,
+        "seeds": [
+          2026,
+          15487889,
+          30973752,
+          46459615,
+          61945478,
+          77431341,
+          92917204,
+          108403067,
+          123888930,
+          139374793,
+          154860656,
+          170346519,
+          185832382,
+          201318245,
+          216804108,
+          232289971
+        ]
+      },
+      {
+        "name": "ours (search optimum)",
+        "kind": "ours",
+        "params": {
+          "span": 5.9222013731607435,
+          "rc": 0.7504392791979593,
+          "s": 9.278300221250314,
+          "rho": 0.8967367966867825
+        },
+        "d_mean": 0.01356112582366286,
+        "d_std": 0.0007908108166396132,
+        "d_min": 0.01225826017653788,
+        "d_max": 0.014927755461757928,
+        "d_all": [
+          0.013639822043059103,
+          0.014168721522898092,
+          0.014505615985711623,
+          0.014425953977926502,
+          0.013000082043819168,
+          0.013817036763184498,
+          0.01376010911099415,
+          0.013122023367363561,
+          0.014124690004100666,
+          0.014927755461757928,
+          0.013972112446014526,
+          0.0125909045653802,
+          0.012548603544384229,
+          0.01225826017653788,
+          0.013396227324838752,
+          0.012720094840634898
+        ],
+        "mean_abs_grad_theta_mean": 2.626492805750953,
+        "mean_abs_grad_theta_std": 0.07584057165345437,
+        "runtime_s_16_realizations": 38.05249810218811,
+        "res": 512,
+        "n_realizations": 16,
+        "seeds": [
+          2026,
+          15487889,
+          30973752,
+          46459615,
+          61945478,
+          77431341,
+          92917204,
+          108403067,
+          123888930,
+          139374793,
+          154860656,
+          170346519,
+          185832382,
+          201318245,
+          216804108,
+          232289971
+        ]
+      },
+      {
+        "name": "direct tensor (artist curve)",
+        "kind": "tensor",
+        "params": {
+          "span": 6.283185307179586,
+          "rc": 0.65,
+          "s": 4.0,
+          "rho": 0.55
+        },
+        "d_mean": 0.2829779011027095,
+        "d_std": 0.024051515237290665,
+        "d_min": 0.24699057273950958,
+        "d_max": 0.3153120211390224,
+        "d_all": [
+          0.2698977797788205,
+          0.31122934887666254,
+          0.291974668079177,
+          0.2598181209104585,
+          0.2887359825419767,
+          0.25350513273754827,
+          0.3153120211390224,
+          0.30763050223254046,
+          0.2768580502981508,
+          0.3072704827356822,
+          0.31320427400055034,
+          0.2958019688501419,
+          0.2546400054889625,
+          0.27847239996708556,
+          0.25630510726706296,
+          0.24699057273950958
+        ],
+        "mean_abs_grad_theta_mean": 12.004930205913022,
+        "mean_abs_grad_theta_std": 0.5815307405047072,
+        "runtime_s_16_realizations": 38.43369770050049,
+        "res": 512,
+        "n_realizations": 16,
+        "seeds": [
+          2026,
+          15487889,
+          30973752,
+          46459615,
+          61945478,
+          77431341,
+          92917204,
+          108403067,
+          123888930,
+          139374793,
+          154860656,
+          170346519,
+          185832382,
+          201318245,
+          216804108,
+          232289971
+        ],
+        "cell_size": 0.4,
+        "kernel_sigma": 0.020000000000000004,
+        "kernel_long_axis_sigma": 0.08000000000000002
+      },
+      {
+        "name": "direct tensor (search curve)",
+        "kind": "tensor",
+        "params": {
+          "span": 5.9222013731607435,
+          "rc": 0.7504392791979593,
+          "s": 9.278300221250314,
+          "rho": 0.8967367966867825
+        },
+        "d_mean": 0.5686497088230296,
+        "d_std": 0.025864217825456986,
+        "d_min": 0.537217435874713,
+        "d_max": 0.6131558300203707,
+        "d_all": [
+          0.5396939701825886,
+          0.537217435874713,
+          0.5447282902994353,
+          0.5728070416489399,
+          0.5481482548498984,
+          0.5379417672861001,
+          0.575614269216925,
+          0.6131558300203707,
+          0.602698604803474,
+          0.5828643343734744,
+          0.5813891964685046,
+          0.560269395697795,
+          0.5929884203041798,
+          0.5533633900879669,
+          0.5491220920361624,
+          0.6063930480179446
+        ],
+        "mean_abs_grad_theta_mean": 14.049650566264475,
+        "mean_abs_grad_theta_std": 0.18585969283199946,
+        "runtime_s_16_realizations": 37.876015424728394,
+        "res": 512,
+        "n_realizations": 16,
+        "seeds": [
+          2026,
+          15487889,
+          30973752,
+          46459615,
+          61945478,
+          77431341,
+          92917204,
+          108403067,
+          123888930,
+          139374793,
+          154860656,
+          170346519,
+          185832382,
+          201318245,
+          216804108,
+          232289971
+        ],
+        "cell_size": 0.9278300221250314,
+        "kernel_sigma": 0.020000000000000004,
+        "kernel_long_axis_sigma": 0.18556600442500631
+      },
+      {
+        "name": "global Gabor",
+        "kind": "gabor",
+        "params": {
+          "theta0": 2.1403108230551866,
+          "f": 107.7038218399317
+        },
+        "d_mean": 1.0010083343247747,
+        "d_std": 0.011207203934511233,
+        "d_min": 0.9844536398415213,
+        "d_max": 1.0202824376259014,
+        "d_all": [
+          0.9940171545211486,
+          0.9916692233706986,
+          0.9857855281210127,
+          1.001631700579106,
+          0.9904690418750963,
+          0.9975391774429613,
+          0.999429719359404,
+          1.0202824376259014,
+          1.0153897546645543,
+          1.0045436901668907,
+          0.9844536398415213,
+          0.9916254518675597,
+          1.0011051428691327,
+          1.0144379131798535,
+          1.0086617455848839,
+          1.015092028126668
+        ],
+        "mean_abs_grad_theta_mean": 4.070836471395342,
+        "mean_abs_grad_theta_std": 0.12915459000013613,
+        "runtime_s_16_realizations": 36.70713758468628,
+        "res": 512,
+        "n_realizations": 16,
+        "seeds": [
+          2026,
+          15487889,
+          30973752,
+          46459615,
+          61945478,
+          77431341,
+          92917204,
+          108403067,
+          123888930,
+          139374793,
+          154860656,
+          170346519,
+          185832382,
+          201318245,
+          216804108,
+          232289971
+        ]
+      }
+    ],
+    "figure": "D:\\科研项目\\图形学\\练习和实现\\WarpedGPIS\\outputs\\step32_tensor_baseline_bar.png",
+    "runtime_s": 188.54500126838684
+  },
+  "experiment_c": {
+    "setup": {
+      "grid_res": 96,
+      "domain": "[-1,1]^3",
+      "seed": 2026,
+      "curve": "planar arc radius 0.7, angle in [-120°,120°], 20 points, z=0",
+      "projection": "解析圆弧最近点（20 个采样点均在圆弧上）；折线逐段法向跳变会让有限差分 det 出现 ~1e2 的离散化伪负值",
+      "curvature_note": "圆弧法向随位置旋转，切向 Jacobian 因子 J_tt = 1+(s-1)G·vn/ρ（弧内侧 vn<0，故 J_tt<1）与法向因子 J_nn 相乘，因此 det 可低于 ε（但仍 > 0）；这是曲率效应，直笔画（实验 A）的 ε 保证不直接迁移到曲面曲线",
+      "warp": {
+        "strength": 3.0,
+        "radius": 0.5,
+        "eps": 0.15,
+        "u_end": 1.3122287028307529,
+        "support_radius": 0.6561143514153764
+      },
+      "scnoise": {
+        "kernel_radius": 0.25,
+        "sigma_frac": 0.3,
+        "signal_sigma": 0.075,
+        "impulses_per_cell": 2,
+        "amplitude": 20.632207666306094,
+        "density": 128.0
+      },
+      "det_subset": {
+        "n_points": 50000,
+        "rng_seed": 2718,
+        "finite_difference_step": 0.0001
+      }
+    },
+    "scalar_range": [
+      -6.706711769104004,
+      6.13424825668335
+    ],
+    "runtime_eval_plus_mc_s": 18.179137468338013,
+    "runtime_total_s": 18.764334201812744,
+    "min_det": 0.06851676848450804,
+    "fold_pct_det_negative": 0.0,
+    "fold_pct_below_eps": 0.758,
+    "n_vertices": 145341,
+    "n_faces": 285283,
+    "slice_z": -0.010526316240429878,
+    "slice_figure": "D:\\科研项目\\图形学\\练习和实现\\WarpedGPIS\\outputs\\step32_3d_slice.png",
+    "alignment": {
+      "mean_axial_error_all": 0.3802882444214803,
+      "mean_axial_error_coh_gt_0.2": 0.3811955279633301,
+      "median_coherence_smallest_pair": 0.6283038189947767,
+      "fraction_coherence_gt_0.2": 0.9427828348504551,
+      "n_vertices": 145341,
+      "runtime_s": 0.2516481876373291,
+      "reliable": false
+    }
+  },
+  "resource_table": {
+    "2d_1024": {
+      "source_report": "reports/step13_performance_benchmark_report.md",
+      "source_note": "step13 报告只给整次基准运行的进程峰值；1024² 是其中最大的 2D case",
+      "peak_process_rss_mb": 578.4,
+      "peak_gpu_memory_used_mb": 3785.1,
+      "peak_thread_count": 28,
+      "runtime_1024_case_s": 11.39,
+      "impulse_table": {
+        "n_cells": 529,
+        "n_impulses_total": 4232,
+        "bytes": 50784,
+        "bytes_per_impulse": 12,
+        "derivation": "1024² 网格 / kernel_radius=0.1 → cell -10..10，3×3 邻域后 -11..11（23²=529 个 cell）；每 cell 8 个 float32 (x,y,w)",
+        "measured": false
+      }
+    },
+    "3d_96": {
+      "source_report": "reports/step12_marching_cubes_3d_gpis_report.md",
+      "source_note": "step12 报告为整次 96³ 运行的进程峰值",
+      "peak_process_rss_mb": 889.4,
+      "peak_gpu_memory_used_mb": 3800.5,
+      "peak_thread_count": 30,
+      "runtime_total_s": 23.35,
+      "n_vertices": 226737,
+      "n_faces": 445218,
+      "impulse_table": {
+        "n_cells": 1331,
+        "n_impulses_total": 2662,
+        "bytes": 42592,
+        "bytes_per_impulse": 16,
+        "derivation": "96³ 网格 / kernel_radius=0.25 → cell -4..4，3×3×3 邻域后 -5..5（11³=1331 个 cell）；每 cell 2 个 float32 (x,y,z,w)",
+        "measured": false
+      }
+    },
+    "note": "RSS/GPU/线程数为既有报告中的整次运行峰值，未重跑；impulse-table 大小为按代码参数推导，非运行时测量。"
+  }
+}

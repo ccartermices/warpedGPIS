@@ -1,0 +1,92 @@
+{
+  "task": "end-to-end stroke latency (draw a stroke -> mesh update complete)",
+  "code_path": "blender_addon/warped_gpis/modal_operator.py::_sculpt_at_mouse",
+  "blender": "5.2.2 LTS",
+  "n_strokes": 64,
+  "resource_guard": "session-level ResourceMonitor (__enter__ in invoke, __exit__ in _finish); per-stroke raise_if_exceeded() check",
+  "resolutions": [
+    96,
+    160,
+    320
+  ],
+  "elapsed_s": 45.865700006484985,
+  "resources": {
+    "duration_s": 45.358,
+    "cpu_percent_max": 171.7,
+    "cpu_percent_raw_max": 3434.1,
+    "logical_cores": 20,
+    "thread_count_max": 26,
+    "rss_mb_max": 51.91,
+    "vms_mb_max": 681.25,
+    "system_ram_used_mb_max": 14055.57,
+    "gpu_memory_used_mb_max": 3579.23,
+    "gpu_memory_total_mb": 16311.0,
+    "gpu_utilization_max": 8.0
+  },
+  "per_resolution": [
+    {
+      "n_side": 96,
+      "n_vertices": 9216,
+      "total_median_ms": 50.92100000001665,
+      "total_p90_ms": 93.7458799999149,
+      "total_max_ms": 104.9578999991354,
+      "conditioning_median_ms": 49.37124999923981,
+      "writeback_ms": 1.069999998435378,
+      "depsgraph_ms": 0.07080000068526715,
+      "vertex_search_ms": 0.0987999992503319,
+      "cond_at_constraints_ms": {
+        "1": 1.77090000215685,
+        "16": 20.705300001282012,
+        "64": 102.68859999996494
+      },
+      "total_at_constraints_ms": {
+        "1": 3.440299999056151,
+        "16": 22.282100002485095,
+        "64": 104.33939999711583
+      }
+    },
+    {
+      "n_side": 160,
+      "n_vertices": 25600,
+      "total_median_ms": 121.89570000009553,
+      "total_p90_ms": 194.05424000215135,
+      "total_max_ms": 242.64109999785433,
+      "conditioning_median_ms": 118.13080000138143,
+      "writeback_ms": 3.102099999523489,
+      "depsgraph_ms": 0.058900001022266224,
+      "vertex_search_ms": 0.32560000181547366,
+      "cond_at_constraints_ms": {
+        "1": 8.534099997632438,
+        "16": 59.07400000069174,
+        "64": 220.5178000003798
+      },
+      "total_at_constraints_ms": {
+        "1": 12.008000001515029,
+        "16": 66.14579999950365,
+        "64": 224.0291000016441
+      }
+    },
+    {
+      "n_side": 320,
+      "n_vertices": 102400,
+      "total_median_ms": 450.5938000002061,
+      "total_p90_ms": 891.1422100012715,
+      "total_max_ms": 1042.0775000020512,
+      "conditioning_median_ms": 436.41700000080164,
+      "writeback_ms": 12.918099997477839,
+      "depsgraph_ms": 0.10520000068936497,
+      "vertex_search_ms": 1.1409000035200734,
+      "cond_at_constraints_ms": {
+        "1": 28.043700000125682,
+        "16": 237.52579999927548,
+        "64": 983.2843000003777
+      },
+      "total_at_constraints_ms": {
+        "1": 42.751100001623854,
+        "16": 257.2053000003507,
+        "64": 1000.4598000014084
+      }
+    }
+  ],
+  "raw": "D:\\科研项目\\图形学\\练习和实现\\WarpedGPIS\\outputs\\step30_stroke_latency_raw.json"
+}
