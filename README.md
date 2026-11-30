@@ -6,7 +6,7 @@ Reference implementation, Blender add-on, and measurement data for the paper
 *Warped GPIS: Curve-Driven, Fold-Free Anisotropy for Stochastic Surfaces*
 (preprint, November 2026).
 
-![Teaser](paper/figures/fig_teaser.png)
+![Teaser](assets/teaser.png)
 
 A stroke turns into a metric field. The artist draws a guide curve in the
 parameter domain; sparse-convolution noise is evaluated at the coordinates of a
@@ -33,6 +33,7 @@ and pathwise conditioning composes with the warp for value and gradient handles.
 ├── demo_warpfield.py         demo 1: guide curve -> warp -> stretched noise
 ├── demo_pathwise.py          demo 2: value and gradient handles
 ├── demo_warped_pathwise.py   demo 3: warp + conditioning (full 2D pipeline)
+├── assets/                   teaser image used by this README
 ├── blender_addon/
 │   ├── warped_gpis/          add-on source (Python, no build step)
 │   └── warped_gpis.zip       installable archive
